@@ -1,0 +1,589 @@
+/* ============================================================
+   PISH BUSINESS OS — SPRINT 2.6
+   RESPONSIVE · QA · PERFORMANCE · FINAL POLISH
+   ============================================================ */
+
+:root {
+  --pqs-safe-top: env(safe-area-inset-top, 0px);
+  --pqs-safe-right: env(safe-area-inset-right, 0px);
+  --pqs-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pqs-safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Presentation quality badge */
+
+.pqs-status {
+  position: fixed;
+  left: 18px;
+  bottom: calc(16px + var(--pqs-safe-bottom));
+  z-index: 1400;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 36px);
+  padding: 7px;
+  border: 1px solid rgba(84, 111, 154, .13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: 0 12px 34px rgba(25, 50, 95, .09);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.pqs-status > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  color: #5f6e86;
+  border-radius: 999px;
+  font-size: 7px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.pqs-status > span:first-child {
+  color: #118956;
+  background: rgba(22,196,127,.09);
+}
+
+.pqs-status svg {
+  flex: 0 0 auto;
+}
+
+/* Global overflow and safe-area protection */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:where(.fcl-page, .ped-shell) :focus-visible {
+  outline: 3px solid rgba(23,104,255,.28);
+  outline-offset: 3px;
+}
+
+/* Improve text rendering and prevent accidental clipping */
+
+.fcl-page,
+.ped-shell {
+  text-rendering: optimizeLegibility;
+}
+
+.fcl-page h1,
+.fcl-page h2,
+.fcl-page h3,
+.ped-shell h1,
+.ped-shell h2,
+.ped-shell h3 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.fcl-page p,
+.ped-shell p {
+  overflow-wrap: anywhere;
+}
+
+/* Performance containment */
+
+.fcl-module,
+.fcl-role-grid article,
+.fcl-before-after article,
+.ped-card,
+.pmw-panel,
+.pow-panel,
+.pac-side-card,
+.pcc-card,
+.eds-analytics-card {
+  contain: layout paint style;
+}
+
+.fcl-problem,
+.fcl-modules,
+.fcl-ai-section,
+.fcl-impact,
+.fcl-implementation,
+.pcc-editorial-grid,
+.eds-analytics-showcase {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
+/* Landing tablet refinements */
+
+@media (max-width: 1180px) {
+  .fcl-hero {
+    gap: 28px;
+  }
+
+  .fcl-command-window {
+    max-width: 820px;
+  }
+
+  .fcl-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fcl-role-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fcl-impact-banner {
+    align-items: stretch;
+  }
+}
+
+/* Demo laptop refinements */
+
+@media (max-width: 1280px) {
+  .ped-content {
+    padding-left: clamp(18px, 2vw, 28px);
+    padding-right: clamp(18px, 2vw, 28px);
+  }
+
+  .pcc-editorial-grid,
+  .eds-analytics-showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pcc-live-feed,
+  .eds-revenue-card {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .pqs-status {
+    left: 10px;
+    bottom: calc(10px + var(--pqs-safe-bottom));
+  }
+
+  .pqs-status > span:not(:first-child) {
+    display: none;
+  }
+
+  .fcl-header {
+    padding-left: 10px;
+  }
+
+  .fcl-hero {
+    min-height: auto;
+  }
+
+  .fcl-hero-stage {
+    min-height: 570px;
+  }
+
+  .fcl-hero-robot {
+    right: -2%;
+    width: min(280px, 40vw);
+  }
+
+  .fcl-hero-dog {
+    left: 0;
+    width: min(200px, 30vw);
+  }
+
+  .fcl-ai-section {
+    gap: 28px;
+  }
+
+  .fcl-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-impact-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-impact-metrics {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+
+  .ped-sidebar {
+    padding-bottom: calc(12px + var(--pqs-safe-bottom));
+  }
+
+  .ped-content {
+    min-width: 0;
+  }
+
+  .pcc-kpi-grid,
+  .pmw-metrics,
+  .pow-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pcc-editorial-grid,
+  .eds-analytics-showcase,
+  .pac-chat-grid,
+  .pow-production-grid,
+  .pow-lower-grid,
+  .pow-report-grid,
+  .pow-report-lower,
+  .pmw-crm-grid,
+  .pmw-sales-grid,
+  .pmw-inventory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pcc-ai-monitor,
+  .eds-revenue-card {
+    grid-column: auto;
+  }
+
+  .ped-topbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ped-search {
+    min-width: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 78px;
+  }
+
+  .fcl-header {
+    top: calc(8px + var(--pqs-safe-top));
+  }
+
+  .fcl-page {
+    padding-bottom: var(--pqs-safe-bottom);
+  }
+
+  .fcl-hero {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .fcl-hero-copy > p,
+  .fcl-section-heading p,
+  .fcl-ai-copy > p,
+  .fcl-final-cta p {
+    font-size: 13px;
+  }
+
+  .fcl-hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-button {
+    width: 100%;
+  }
+
+  .fcl-trust-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: start;
+    width: max-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .fcl-proof-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-proof-strip > div {
+    border-right: 0;
+    border-bottom: 1px solid #e7edf6;
+  }
+
+  .fcl-proof-strip > div:last-child {
+    border-bottom: 0;
+  }
+
+  .fcl-before-after article {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .fcl-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-module {
+    min-height: 250px;
+  }
+
+  .fcl-ai-visual {
+    min-height: 500px;
+  }
+
+  .fcl-ai-card {
+    max-width: 158px;
+  }
+
+  .fcl-impact-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .fcl-implementation-list article {
+    grid-template-columns: 44px 1fr 18px;
+    padding: 14px;
+  }
+
+  .fcl-footer {
+    padding-bottom: calc(90px + var(--pqs-safe-bottom));
+  }
+
+  .ped-shell {
+    padding-bottom: calc(70px + var(--pqs-safe-bottom));
+  }
+
+  .ped-topbar {
+    min-height: 66px;
+  }
+
+  .ped-topbar .ped-search {
+    display: none;
+  }
+
+  .ped-topbar-actions {
+    margin-left: auto;
+  }
+
+  .ped-user > div {
+    display: none;
+  }
+
+  .ped-content {
+    padding: 14px 12px 28px;
+  }
+
+  .pcc-kpi-grid,
+  .pmw-metrics,
+  .pow-metrics,
+  .pac-analysis-grid,
+  .pac-insights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pcc-hero,
+  .pac-header,
+  .pmw-header,
+  .pow-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pcc-hero-status,
+  .pac-status {
+    width: 100%;
+  }
+
+  .pcc-footer,
+  .ped-status-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .pcc-footer button {
+    justify-content: center;
+  }
+
+  .eds-premium-radar,
+  .pcc-radar-chart {
+    width: min(240px, 86vw);
+    height: min(240px, 86vw);
+  }
+
+  .pmw-table-head,
+  .pmw-table-row {
+    min-width: 680px;
+  }
+
+  .pmw-order-table,
+  .pow-materials,
+  .pmw-inventory-table {
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .pac-messages {
+    max-height: 430px;
+  }
+
+  .pac-message p {
+    max-width: calc(100vw - 110px);
+  }
+}
+
+/* Small mobile */
+
+@media (max-width: 390px) {
+  .fcl-brand > span:last-child {
+    display: none;
+  }
+
+  .fcl-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .fcl-hero h1 {
+    font-size: 43px;
+  }
+
+  .fcl-section-heading h2,
+  .fcl-ai-copy h2,
+  .fcl-final-cta h2 {
+    font-size: 38px;
+  }
+
+  .fcl-hero-stage {
+    min-height: 450px;
+  }
+
+  .fcl-command-window {
+    min-height: 390px;
+  }
+
+  .fcl-hero-robot {
+    width: 180px;
+  }
+
+  .fcl-hero-dog {
+    width: 132px;
+  }
+
+  .pcc-card,
+  .pac-chat-panel,
+  .pac-side-card,
+  .pmw-panel,
+  .pow-panel {
+    padding: 15px;
+    border-radius: 18px;
+  }
+}
+
+/* Print / PDF */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .fcl-header,
+  .pqs-status,
+  .ped-sidebar,
+  .ped-topbar,
+  .eds-route-progress,
+  .eds-transition-label,
+  .eds-system-badge,
+  .fcl-menu {
+    display: none !important;
+  }
+
+  .fcl-page,
+  .ped-shell,
+  .ped-content {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .fcl-hero,
+  .fcl-problem,
+  .fcl-modules,
+  .fcl-ai-section,
+  .fcl-impact,
+  .fcl-implementation,
+  .fcl-final-cta,
+  .pcc-card,
+  .pac-side-card,
+  .pmw-panel,
+  .pow-panel {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .fcl-hero {
+    min-height: auto;
+    padding-top: 20px;
+  }
+
+  .fcl-ai-section,
+  .fcl-final-cta {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
+
+/* Reduced data / low power friendly */
+
+@media (prefers-reduced-data: reduce) {
+  .eds-experience-layer,
+  .fcl-hero-glow,
+  .fcl-ai-orbit,
+  .fcl-final-glow {
+    display: none;
+  }
+}
+
+/* High contrast preference */
+
+@media (prefers-contrast: more) {
+  .fcl-page,
+  .ped-shell {
+    --fcl-border: rgba(24,46,82,.32);
+    --eds-border: rgba(24,46,82,.28);
+  }
+
+  .fcl-module,
+  .fcl-role-grid article,
+  .ped-card,
+  .pmw-panel,
+  .pow-panel,
+  .pcc-card {
+    box-shadow: none;
+  }
+}

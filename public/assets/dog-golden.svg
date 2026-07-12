@@ -1,0 +1,29 @@
+<svg width="700" height="760" viewBox="0 0 700 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fur" x1="120" y1="80" x2="540" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6C26B"/><stop offset="0.55" stop-color="#D99443"/><stop offset="1" stop-color="#B96C29"/>
+    </linearGradient>
+    <linearGradient id="white" x1="220" y1="450" x2="500" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/><stop offset="1" stop-color="#F4F8FF"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="700" height="760" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#071833" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <ellipse cx="350" cy="704" rx="210" ry="34" fill="#071833" opacity=".08"/>
+    <path d="M218 336C166 313 134 253 157 187C181 119 250 94 313 124C340 81 399 76 440 110C480 143 488 195 468 236C529 257 559 319 539 379C518 445 443 479 378 452C340 498 274 482 251 429C232 393 242 354 218 336Z" fill="url(#fur)"/>
+    <path d="M178 257C129 268 91 314 88 369C83 461 158 536 251 536H448C541 536 616 461 611 369C608 313 569 267 520 257C524 287 517 316 498 340C474 370 435 384 398 376C369 406 324 408 293 380C250 388 205 369 183 331C170 309 166 282 178 257Z" fill="url(#fur)"/>
+    <path d="M230 191C168 169 105 198 91 252C78 304 114 351 168 358C168 358 202 287 230 191Z" fill="#B96C29"/>
+    <path d="M470 191C532 169 595 198 609 252C622 304 586 351 532 358C532 358 498 287 470 191Z" fill="#B96C29"/>
+    <ellipse cx="278" cy="268" rx="23" ry="31" fill="#071833"/>
+    <ellipse cx="422" cy="268" rx="23" ry="31" fill="#071833"/>
+    <circle cx="286" cy="258" r="7" fill="white"/>
+    <circle cx="430" cy="258" r="7" fill="white"/>
+    <ellipse cx="350" cy="328" rx="44" ry="32" fill="#2B1710"/>
+    <path d="M304 376C323 405 377 405 396 376" stroke="#2B1710" stroke-width="15" stroke-linecap="round"/>
+    <path d="M257 447H443L350 650L257 447Z" fill="url(#white)"/>
+    <text x="350" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" font-weight="900" fill="#071833">PISH</text>
+    <path d="M350 591C313 563 274 534 274 491C274 460 297 438 325 438C342 438 354 446 350 446C363 434 378 438 390 448C419 473 407 522 350 591Z" fill="#FF5C9D" transform="scale(.32) translate(770 1240)"/>
+  </g>
+</svg>

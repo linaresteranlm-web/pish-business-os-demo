@@ -1,0 +1,43 @@
+/* src/styles/animations.css */
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: revealUp .72s ease forwards;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(.96);
+  animation: revealScale .72s ease forwards;
+}
+
+.delay-1 { animation-delay: .08s; }
+.delay-2 { animation-delay: .16s; }
+.delay-3 { animation-delay: .24s; }
+.delay-4 { animation-delay: .32s; }
+.delay-5 { animation-delay: .40s; }
+
+.hover-lift {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 36px 90px rgba(5, 36, 80, 0.14);
+  border-color: rgba(8,105,223,.18);
+}
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealScale {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

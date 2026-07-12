@@ -1,0 +1,268 @@
+/* src/styles/responsive-performance.css */
+
+/* ==========================================================
+   SOLINT RESPONSIVE + PERFORMANCE POLISH
+   Fase 2.3.6
+   ========================================================== */
+
+/* Smooth rendering */
+img {
+  max-width: 100%;
+}
+
+.image-render-premium {
+  image-rendering: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Section spacing system */
+.section,
+.section-modules-v235,
+.flow-section-v235,
+.ai-section-v235,
+.metrics-section-v235,
+.cta-section-v235 {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
+}
+
+/* Ultra wide */
+@media (min-width: 1600px) {
+  .hero-layout-v233,
+  .hero-nav-v233,
+  .hero-layout-v22,
+  .hero-nav-v22 {
+    max-width: 1680px;
+  }
+
+  .dashboard-tilt-v233,
+  .dashboard-tilt-v22 {
+    width: min(1120px, 100%);
+  }
+
+  .hero-copy-v233 h1,
+  .hero-copy-v22 h1 {
+    font-size: clamp(72px, 6.4vw, 124px);
+  }
+}
+
+/* Laptop balance */
+@media (max-width: 1366px) {
+  .hero-v233,
+  .hero-v22 {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .hero-layout-v233,
+  .hero-layout-v22 {
+    gap: 28px;
+  }
+
+  .enterprise-dashboard-v233,
+  .enterprise-dashboard-v22 {
+    min-height: 590px;
+  }
+
+  .mini-kpi-row-v233,
+  .mini-kpi-row-v22 {
+    gap: 9px;
+  }
+
+  .mini-kpi-v233 strong,
+  .mini-kpi-v22 strong {
+    font-size: 18px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-v233,
+  .hero-v22 {
+    padding-bottom: 70px;
+  }
+
+  .hero-layout-v233,
+  .hero-layout-v22 {
+    min-height: auto;
+  }
+
+  .hero-copy-v233,
+  .hero-copy-v22 {
+    padding-top: 24px;
+  }
+
+  .hero-product-scene-v233,
+  .hero-product-scene-v22 {
+    min-height: 720px;
+  }
+
+  .dashboard-tilt-v233,
+  .dashboard-tilt-v22 {
+    width: min(900px, 100%);
+  }
+
+  .scene-golden-v233,
+  .scene-golden {
+    width: 230px;
+  }
+
+  .scene-shih-v233,
+  .scene-shih {
+    width: 150px;
+  }
+}
+
+/* Mobile performance layout */
+@media (max-width: 760px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .hero-v233,
+  .hero-v22 {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .hero-copy-v233 h1,
+  .hero-copy-v22 h1 {
+    font-size: 46px;
+    line-height: .92;
+    letter-spacing: -0.06em;
+  }
+
+  .hero-copy-v233 p,
+  .hero-copy-v22 p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .hero-actions-v233,
+  .hero-actions-v22 {
+    width: 100%;
+  }
+
+  .hero-primary-v233,
+  .hero-secondary-v233,
+  .hero-primary-v22,
+  .hero-secondary-v22 {
+    width: 100%;
+  }
+
+  .integration-strip-v233,
+  .integration-strip-v22 {
+    justify-content: center;
+  }
+
+  .enterprise-dashboard-v233,
+  .enterprise-dashboard-v22 {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .dash-header-v233 img,
+  .dash-header-v22 img {
+    width: 60px;
+  }
+
+  .bars-v233,
+  .bars-v22 {
+    height: 150px;
+  }
+
+  .products-panel-v233,
+  .products-panel-v22 {
+    overflow-x: auto;
+  }
+
+  .product-row-v233,
+  .product-row-v22 {
+    min-width: 420px;
+  }
+
+  .ai-panel-v233,
+  .ai-panel-v22,
+  .activity-panel-v233,
+  .activity-panel-v22,
+  .spark-panel-v233,
+  .spark-panel-v22 {
+    min-height: auto;
+  }
+
+  .ai-card-v235,
+  .metrics-card-v235,
+  .cta-card-v235 {
+    gap: 26px;
+  }
+
+  .ai-image-v235 {
+    min-height: 320px;
+  }
+
+  .ai-image-v235 img {
+    max-height: 300px;
+  }
+
+  .benefit-v235 {
+    min-height: 150px;
+  }
+
+  .footer-v235 {
+    text-align: left;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 430px) {
+  .hero-copy-v233 h1,
+  .hero-copy-v22 h1 {
+    font-size: 40px;
+  }
+
+  .hero-pill-v233,
+  .hero-pill-v22 {
+    font-size: 12px;
+    padding: 10px 13px;
+  }
+
+  .hero-product-scene-v233,
+  .hero-product-scene-v22 {
+    min-height: 760px;
+  }
+
+  .scene-golden-v233,
+  .scene-golden {
+    width: 180px;
+  }
+
+  .scene-shih-v233,
+  .scene-shih {
+    width: 118px;
+  }
+
+  .robot-assistant-v233,
+  .robot-assistant-v22 {
+    transform: scale(.76);
+  }
+}
+
+/* Print / proposal mode */
+@media print {
+  .hero-nav-v233,
+  .hero-nav-v22,
+  .scroll-v233,
+  .scroll-v22 {
+    display: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+}

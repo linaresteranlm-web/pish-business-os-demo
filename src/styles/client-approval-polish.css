@@ -1,0 +1,211 @@
+/* ============================================================
+   FASE 2.8.1 — CLIENT APPROVAL POLISH
+   Contraste PISH AI · docks colapsables · gráficos multicanal
+   ============================================================ */
+
+/* Floating tools: compact by default and never covering the footer */
+.pqs-status{left:14px;bottom:14px;display:grid;padding:6px;max-width:min(560px,calc(100vw - 28px));transition:.22s cubic-bezier(.2,.8,.2,1)}
+.pqs-status.near-footer{transform:translateY(-8px)}
+.pqs-toggle{min-height:36px;display:flex;align-items:center;gap:7px;padding:0 10px;border:0;border-radius:999px;color:#128553;background:#effbf5;font-size:7px;font-weight:950;cursor:pointer}
+.pqs-toggle span{white-space:nowrap}.pqs-details{display:flex;gap:5px;padding:4px 3px 1px}.pqs-details>span{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;color:#5f6e86;border-radius:999px;background:#f7f9fc;font-size:7px;font-weight:850;white-space:nowrap}
+.pqs-status.is-collapsed{width:auto}.pqs-status.is-collapsed .pqs-toggle span{display:none}
+.pdr-controls,.pdr-reopen{bottom:14px}.pdr-reopen{width:42px;height:42px;border-radius:50%;color:#fff!important;border:0!important;background:linear-gradient(135deg,#1768ff,#5e5cff)!important;box-shadow:0 14px 34px rgba(23,104,255,.27)!important}
+@media(min-width:761px){.pdr-reopen{right:14px}.pqs-status{left:14px}}
+@media(max-width:760px){.pqs-status{bottom:64px}.pqs-details{display:grid}.pdr-controls{max-height:70vh;overflow:auto}}
+
+/* One coherent, high-contrast PISH AI visual language */
+.ped-ai-card,.pcc-ai-monitor,.pmw-next-action,.pmw-inventory-ai,.pcw-ai-action,.pow-ai,.pow-executive-ai,.pish-ai-dark-card{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;color:#fff!important;border:1px solid rgba(104,184,255,.18)!important;
+  background:radial-gradient(circle at 88% 12%,rgba(44,199,255,.28),transparent 13rem),radial-gradient(circle at 12% 90%,rgba(138,93,255,.26),transparent 15rem),linear-gradient(145deg,#071a3a 0%,#0e3b82 52%,#3635bd 100%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 24px 60px rgba(18,48,112,.24)!important;
+}
+.ped-ai-card:before,.pcc-ai-monitor:before,.pmw-next-action:before,.pmw-inventory-ai:before,.pcw-ai-action:before,.pow-ai:before,.pow-executive-ai:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,transparent,rgba(255,255,255,.06),transparent);transform:translateX(-100%);animation:pishAiShine 6s infinite}
+.ped-ai-card h2,.pcc-ai-monitor h2,.pmw-next-action h2,.pmw-inventory-ai h2,.pcw-ai-action h2,.pow-ai h2,.pow-executive-ai h2{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.2)!important}
+.ped-ai-card p,.pcc-ai-monitor p,.pmw-next-action p,.pmw-inventory-ai p,.pcw-ai-action p,.pow-ai p,.pow-executive-ai p,.pow-executive-ai li{color:rgba(255,255,255,.82)!important}
+.ped-ai-card>span,.pcc-ai-monitor>span,.pmw-next-action>span,.pmw-inventory-ai>span,.pcw-ai-action>span,.pow-ai>span,.pow-executive-ai>span{color:#ffd083!important}
+.ped-ai-card button,.pcc-ai-monitor button,.pmw-next-action button,.pmw-inventory-ai button,.pcw-ai-action button,.pow-ai button,.pow-executive-ai button{position:relative;z-index:3;color:#1768ff!important;background:#fff!important;border:0!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important}
+.pish-ai-card-robot{position:absolute!important;z-index:0!important;right:-18px!important;top:-8px!important;width:128px!important;height:128px!important;object-fit:contain!important;opacity:.34!important;filter:drop-shadow(0 16px 22px rgba(0,0,0,.25))!important;pointer-events:none!important}
+.ped-ai-card>*:not(.pish-ai-card-robot),.pcc-ai-monitor>*:not(.pish-ai-card-robot),.pmw-next-action>*:not(.pish-ai-card-robot),.pmw-inventory-ai>*:not(.pish-ai-card-robot),.pcw-ai-action>*:not(.pish-ai-card-robot),.pow-ai>*:not(.pish-ai-card-robot),.pow-executive-ai>*:not(.pish-ai-card-robot){position:relative;z-index:2}
+.ped-ai-orb{background:rgba(255,255,255,.13)!important}.ped-ai-orb>svg,.pcw-ai-action>svg,.pow-ai>svg,.pow-executive-ai>svg,.pcc-ai-monitor>svg,.pmw-next-action>svg,.pmw-inventory-ai>svg{opacity:0!important}
+.ped-ai-orb:before,.pcw-ai-action:after,.pow-ai:after,.pow-executive-ai:after,.pcc-ai-monitor:after,.pmw-next-action:after,.pmw-inventory-ai:after{content:"";display:block;width:42px;height:42px;background:url('/assets/robot/robot-official.png') center/contain no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.pcc-ai-monitor:after,.pmw-next-action:after,.pmw-inventory-ai:after,.pcw-ai-action:after,.pow-ai:after,.pow-executive-ai:after{position:relative;z-index:2;margin-bottom:6px}
+@keyframes pishAiShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+
+/* PISH AI Intelligence Center: fix overlapping hero actions and visible KPI trends */
+.paic-hero{overflow:hidden!important}.paic-hero-actions{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px!important}.paic-hero-actions button{flex:0 0 auto!important;min-width:130px!important}.paic-health-card{z-index:8!important;background:rgba(242,248,255,.96)!important;color:#071a3a!important;border:1px solid rgba(23,104,255,.18)!important;box-shadow:0 18px 44px rgba(25,50,95,.12)!important}.paic-robot-image img{object-fit:contain!important}
+.paic-metric{padding-bottom:54px!important}.paic-metric .eds-sparkline{right:14px!important;left:14px!important;bottom:12px!important;width:auto!important;height:31px!important;opacity:1!important;padding:6px 9px;border-radius:12px;background:linear-gradient(90deg,rgba(23,104,255,.06),rgba(138,93,255,.08))!important}.paic-metric .eds-sparkline:before{content:"Tendencia 7 días";position:absolute;left:10px;top:-14px;color:#7b879a;font-size:6px;font-weight:850}.paic-metric .eds-sparkline i{min-width:5px!important;background:linear-gradient(180deg,#2cc7ff,#1768ff 58%,#8a5dff)!important;box-shadow:0 4px 9px rgba(23,104,255,.16)!important}
+.paic-footer>div{display:flex;align-items:center;gap:9px}.paic-footer-robot{width:40px!important;height:40px!important;object-fit:contain!important;filter:drop-shadow(0 7px 12px rgba(23,104,255,.18))}
+
+/* Multi-channel chart: each color is a real simulated source */
+.eds-channel-chart{height:270px;display:flex;align-items:flex-end;gap:10px;margin-top:28px;padding:24px 14px 8px;border:1px solid rgba(23,104,255,.08);border-radius:18px;background:linear-gradient(rgba(23,104,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(23,104,255,.035) 1px,transparent 1px),#f7faff;background-size:34px 34px}
+.eds-channel-month{height:100%;flex:1;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:7px}.eds-channel-stack{width:100%;height:88%;display:flex;align-items:flex-end;justify-content:center;gap:2px}.eds-channel-stack i{width:22%;min-height:7px;border-radius:6px 6px 2px 2px;transform-origin:bottom;animation:edsPremiumBarIn .75s var(--motion-entrance) both;box-shadow:0 7px 15px rgba(25,50,95,.08)}.channel-shopify{background:#1768ff}.channel-whatsapp{background:#16c47f}.channel-tienda{background:#8a5dff}.channel-instagram{background:#ffb020}.eds-channel-month small{color:#8490a3;font-size:6px}
+
+/* Signals now communicate status + trend, not unexplained dots */
+.eds-signal-row{grid-template-columns:34px 1fr minmax(140px,190px)!important}.eds-signal-meter{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center}.eds-signal-meter>span{font-size:7px;font-weight:900;color:#1768ff}.eds-signal-meter>div{height:34px;display:flex;align-items:flex-end;gap:4px;padding:5px 7px;border-radius:10px;background:#eef4ff}.eds-signal-meter i{flex:1;min-width:5px;border-radius:999px 999px 3px 3px;background:linear-gradient(180deg,#2cc7ff,#1768ff)}.meter-green>span{color:#128553}.meter-green>div{background:#ecfaf3}.meter-green i{background:linear-gradient(180deg,#6be2ad,#16c47f)}.meter-orange>span{color:#c86b13}.meter-orange>div{background:#fff4e8}.meter-orange i{background:linear-gradient(180deg,#ffd27c,#ff9f20)}.meter-purple>span{color:#704bd2}.meter-purple>div{background:#f3efff}.meter-purple i{background:linear-gradient(180deg,#b79aff,#8a5dff)}
+
+/* Official robot throughout the demo */
+.ped-ai-mini img{object-fit:contain!important}.paic-footer>div>svg{display:none!important}
+
+/* Luna: small-dog portrait crop */
+.ped-pet-image img,.pmw-profile-image img,.pmw-avatar-image img{object-fit:cover!important;object-position:center 34%!important}.ped-pet-image{background:linear-gradient(145deg,#fff4eb,#f8fbff)!important}
+
+/* Footer safety */
+.fcl-footer,.ped-footer{position:relative;z-index:20;padding-bottom:max(26px,env(safe-area-inset-bottom))!important}
+@media(max-width:760px){.eds-signal-row{grid-template-columns:34px 1fr!important}.eds-signal-meter{grid-column:2;grid-template-columns:48px 1fr}.eds-channel-chart{gap:5px;padding-left:7px;padding-right:7px}.eds-channel-stack{gap:1px}.pish-ai-card-robot{width:104px!important;height:104px!important;opacity:.25!important}.paic-hero-actions{display:grid!important;grid-template-columns:1fr!important}.paic-hero-actions button{width:100%!important}}
+
+
+/* ============================================================
+   FIX 2.8.1.1 — COLLAPSED DEMO READY MUST NEVER ENTER PED GRID
+   ============================================================ */
+
+/*
+  `.ped-shell button { position: relative; }` from the motion layer was
+  overriding the floating trigger. Keep the trigger outside the grid flow
+  with a selector of greater specificity and explicit inset values.
+*/
+html body .ped-shell > .pdr-reopen,
+html body .fcl-page > .pdr-reopen {
+  position: fixed !important;
+  inset: auto 14px max(14px, env(safe-area-inset-bottom, 0px)) auto !important;
+  z-index: 1600 !important;
+
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: auto !important;
+  justify-self: auto !important;
+
+  overflow: visible !important;
+  transform: none !important;
+}
+
+/* The open dock is also explicitly detached from all application layouts. */
+html body .ped-shell > .pdr-controls,
+html body .fcl-page > .pdr-controls {
+  position: fixed !important;
+  inset: auto 14px max(14px, env(safe-area-inset-bottom, 0px)) auto !important;
+  z-index: 1600 !important;
+
+  margin: 0 !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: auto !important;
+  justify-self: auto !important;
+}
+
+/* Avoid the global demo button motion changing the floating trigger position. */
+html body .ped-shell > .pdr-reopen:hover,
+html body .fcl-page > .pdr-reopen:hover {
+  transform: translateY(-2px) !important;
+}
+
+html body .ped-shell > .pdr-reopen:active,
+html body .fcl-page > .pdr-reopen:active {
+  transform: translateY(0) scale(.96) !important;
+}
+
+/* Keep the footer readable even while the small trigger is present. */
+.fcl-footer,
+.ped-footer {
+  padding-right: max(82px, calc(28px + env(safe-area-inset-right, 0px))) !important;
+}
+
+@media (max-width: 760px) {
+  html body .ped-shell > .pdr-reopen,
+  html body .fcl-page > .pdr-reopen,
+  html body .ped-shell > .pdr-controls,
+  html body .fcl-page > .pdr-controls {
+    right: 10px !important;
+    bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .fcl-footer,
+  .ped-footer {
+    padding-right: 20px !important;
+    padding-bottom: max(82px, calc(20px + env(safe-area-inset-bottom, 0px))) !important;
+  }
+}
+
+
+/* ============================================================
+   FIX 2.8.1.2 — RELEASE BLOCKERS
+   Duplicate keys · Robot aspect ratio · Rocky proportions
+   ============================================================ */
+
+/* Next/Image: preserve intrinsic proportions whenever the robot is resized. */
+.ped-ai-mini img,
+.paic-footer-robot,
+.pish-ai-card-robot {
+  object-fit: contain !important;
+}
+
+.ped-ai-mini img {
+  width: 52px !important;
+  height: 52px !important;
+}
+
+.paic-footer-robot {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+.pish-ai-card-robot {
+  width: 118px !important;
+  height: 118px !important;
+}
+
+/* Rocky / Golden Retriever: keep the entire dog visible and avoid oversized crops. */
+.ped-shell img[src*="/assets/dogs/golden/golden-hero.png"],
+.fcl-page img[src*="/assets/dogs/golden/golden-hero.png"] {
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  transform: scale(.76) !important;
+  transform-origin: center bottom !important;
+}
+
+/* Dashboard featured pet needs breathing room around the full-body image. */
+.ped-pet-image {
+  overflow: hidden !important;
+  padding: 10px !important;
+}
+
+.ped-pet-image img[src*="/assets/dogs/golden/golden-hero.png"] {
+  transform: scale(.70) !important;
+}
+
+/* CRM profile: smaller visual weight without shrinking the containing card. */
+.pmw-profile-image img[src*="/assets/dogs/golden/golden-hero.png"] {
+  transform: scale(.72) !important;
+}
+
+/* Tiny avatars should remain readable, but never crop Rocky's body. */
+.pmw-avatar-image img[src*="/assets/dogs/golden/golden-hero.png"],
+.pcw-contact-image img[src*="/assets/dogs/golden/golden-hero.png"] {
+  transform: scale(.84) !important;
+}
+
+/* Landing hero remains intentional but no longer dominates the composition. */
+.fcl-hero-dog[src*="/assets/dogs/golden/golden-hero.png"] {
+  width: min(185px, 21vw) !important;
+  transform: scale(.88) !important;
+}
+
+@media (max-width: 760px) {
+  .pish-ai-card-robot {
+    width: 98px !important;
+    height: 98px !important;
+  }
+
+  .fcl-hero-dog[src*="/assets/dogs/golden/golden-hero.png"] {
+    width: 135px !important;
+  }
+}

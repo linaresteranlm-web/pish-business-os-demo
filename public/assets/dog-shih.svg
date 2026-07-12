@@ -1,0 +1,30 @@
+<svg width="620" height="700" viewBox="0 0 620 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="furA" x1="120" y1="70" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/><stop offset=".5" stop-color="#E6D2BF"/><stop offset="1" stop-color="#B88663"/>
+    </linearGradient>
+    <linearGradient id="furB" x1="120" y1="90" x2="500" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9A6A45"/><stop offset="1" stop-color="#5C3A2B"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="0" width="620" height="700" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#071833" flood-opacity=".15"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <ellipse cx="310" cy="656" rx="185" ry="30" fill="#071833" opacity=".08"/>
+    <path d="M172 290C115 314 82 368 91 431C103 518 184 574 278 552H342C436 574 517 518 529 431C538 368 505 314 448 290C459 236 442 177 397 143C358 113 314 113 310 113C306 113 262 113 223 143C178 177 161 236 172 290Z" fill="url(#furA)"/>
+    <path d="M156 228C103 244 68 290 70 345C72 402 113 447 169 456C167 378 177 299 156 228Z" fill="url(#furB)"/>
+    <path d="M464 228C517 244 552 290 550 345C548 402 507 447 451 456C453 378 443 299 464 228Z" fill="url(#furB)"/>
+    <path d="M310 74C285 74 264 92 259 116C252 151 283 176 310 176C337 176 368 151 361 116C356 92 335 74 310 74Z" fill="#FF8FC2"/>
+    <path d="M241 274C262 250 296 244 310 244C324 244 358 250 379 274C403 302 402 345 380 379C358 414 325 421 310 421C295 421 262 414 240 379C218 345 217 302 241 274Z" fill="white"/>
+    <ellipse cx="263" cy="309" rx="20" ry="28" fill="#071833"/>
+    <ellipse cx="357" cy="309" rx="20" ry="28" fill="#071833"/>
+    <circle cx="270" cy="299" r="6" fill="white"/>
+    <circle cx="364" cy="299" r="6" fill="white"/>
+    <ellipse cx="310" cy="365" rx="34" ry="24" fill="#2B1710"/>
+    <path d="M275 405C292 428 328 428 345 405" stroke="#2B1710" stroke-width="12" stroke-linecap="round"/>
+    <path d="M210 430H410L310 625L210 430Z" fill="white"/>
+    <text x="310" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="48" font-weight="900" fill="#071833">PISH</text>
+    <path d="M310 578C278 553 247 529 247 494C247 469 265 451 288 451C301 451 312 459 310 459C321 449 333 451 343 460C366 479 357 520 310 578Z" fill="#FF5C9D" transform="scale(.34) translate(620 1100)"/>
+  </g>
+</svg>

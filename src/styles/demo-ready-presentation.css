@@ -1,0 +1,189 @@
+/* ============================================================
+   PISH BUSINESS OS — SPRINT 2.7 DEMO READY
+   Presentation controls + final handoff polish.
+   ============================================================ */
+
+.pdr-controls {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1500;
+  width: 255px;
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid rgba(84,111,154,.14);
+  border-radius: 18px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 18px 48px rgba(25,50,95,.13);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+.pdr-controls.compact {
+  width: auto;
+  grid-template-columns: auto auto;
+  align-items: center;
+}
+
+.pdr-title {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.pdr-title > svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  color: #1768ff;
+  border-radius: 10px;
+  background: #edf4ff;
+}
+
+.pdr-title strong,
+.pdr-title small,
+.pdr-navigation strong,
+.pdr-navigation small {
+  display: block;
+}
+
+.pdr-title strong {
+  font-size: 8px;
+}
+
+.pdr-title small {
+  margin-top: 2px;
+  color: #69758d;
+  font-size: 6px;
+}
+
+.pdr-navigation {
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  gap: 7px;
+  align-items: center;
+  padding: 7px;
+  border-radius: 13px;
+  background: #f7f9fc;
+}
+
+.pdr-navigation > span {
+  min-width: 0;
+  text-align: center;
+}
+
+.pdr-navigation strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 7px;
+}
+
+.pdr-navigation small {
+  margin-top: 2px;
+  color: #7b879a;
+  font-size: 6px;
+}
+
+.pdr-navigation button,
+.pdr-actions button,
+.pdr-actions a,
+.pdr-reopen {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(84,111,154,.12);
+  color: #4f5e76;
+  background: #fff;
+  cursor: pointer;
+  transition: .18s cubic-bezier(.2,.8,.2,1);
+}
+
+.pdr-navigation button {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.pdr-navigation button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.pdr-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.pdr-actions button,
+.pdr-actions a {
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+}
+
+.pdr-navigation button:not(:disabled):hover,
+.pdr-actions button:hover,
+.pdr-actions a:hover,
+.pdr-reopen:hover {
+  color: #1768ff;
+  border-color: rgba(23,104,255,.22);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(23,104,255,.09);
+}
+
+.pdr-reopen {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1500;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  box-shadow: 0 14px 35px rgba(25,50,95,.12);
+}
+
+.pdr-controls.compact .pdr-navigation {
+  display: none;
+}
+
+.pdr-controls.compact .pdr-title > span {
+  display: none;
+}
+
+.pdr-controls.compact .pdr-title {
+  grid-template-columns: 32px;
+}
+
+.pdr-controls.compact .pdr-title > svg {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .pdr-controls {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom,0px));
+    width: min(245px, calc(100vw - 20px));
+  }
+
+  .pdr-controls.compact {
+    display: none;
+  }
+
+  .pdr-reopen {
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom,0px));
+  }
+
+  .pqs-status {
+    bottom: calc(68px + env(safe-area-inset-bottom,0px));
+  }
+}
+
+@media print {
+  .pdr-controls,
+  .pdr-reopen {
+    display: none !important;
+  }
+}

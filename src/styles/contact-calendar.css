@@ -1,0 +1,12 @@
+.calendar-section{padding:110px 7vw;background:linear-gradient(180deg,#f8fbff,#fff)}
+.calendar-card{max-width:1320px;margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;padding:52px;border-radius:42px;background:#fff;box-shadow:0 35px 90px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.08)}
+.calendar-info span{color:#ff6a00;font-weight:900;letter-spacing:.22em}
+.calendar-info h2{font-size:clamp(38px,4vw,60px);margin:16px 0;line-height:1.05}
+.calendar-info p{font-size:19px;color:#51657f;line-height:1.8}
+.meeting-features{display:grid;gap:14px;margin-top:30px}
+.meeting-features div{display:flex;gap:10px;align-items:center;font-weight:800}
+.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.slot-btn{padding:16px;border-radius:16px;border:1px solid rgba(20,108,255,.15);background:#fff;font-weight:900;color:#146cff;cursor:pointer;transition:.25s}
+.slot-btn:hover{background:#146cff;color:#fff;transform:translateY(-2px)}
+.confirm-slot{width:100%;padding:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff6a00,#146cff);color:#fff;font-weight:900;display:flex;justify-content:center;align-items:center;gap:10px;cursor:pointer}
+@media(max-width:900px){.calendar-card{grid-template-columns:1fr;padding:28px}.slot-grid{grid-template-columns:repeat(2,1fr)}}

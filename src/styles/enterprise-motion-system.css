@@ -1,0 +1,453 @@
+/* ============================================================
+   PISH BUSINESS OS — MOTION SYSTEM 2.2
+   Transiciones premium, stagger y microinteracciones.
+   ============================================================ */
+
+:root {
+  --motion-fast: 180ms;
+  --motion-normal: 280ms;
+  --motion-slow: 460ms;
+  --motion-cinematic: 720ms;
+  --motion-standard: cubic-bezier(.2, .8, .2, 1);
+  --motion-entrance: cubic-bezier(.16, 1, .3, 1);
+  --motion-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.eds-workspace-transition {
+  position: relative;
+  min-height: 100%;
+  opacity: 0;
+  transform: translateY(14px) scale(.992);
+  filter: blur(5px);
+}
+
+.eds-workspace-transition.is-ready {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition:
+    opacity var(--motion-slow) var(--motion-entrance),
+    transform var(--motion-slow) var(--motion-entrance),
+    filter var(--motion-normal) var(--motion-standard);
+}
+
+.eds-workspace-content {
+  position: relative;
+  display: grid;
+  gap: inherit;
+}
+
+.eds-route-progress {
+  position: fixed;
+  left: var(--ped-sidebar-width, 258px);
+  right: 0;
+  top: 0;
+  z-index: 1200;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(23, 104, 255, .055);
+}
+
+.eds-route-progress i {
+  display: block;
+  width: 36%;
+  height: 100%;
+  border-radius: 0 999px 999px 0;
+  background:
+    linear-gradient(90deg, transparent, #2cc7ff 16%, #1768ff 48%, #8a5dff 84%, transparent);
+  box-shadow: 0 0 18px rgba(23, 104, 255, .38);
+  transform: translateX(-120%);
+  animation: edsRouteProgress 620ms var(--motion-entrance) forwards;
+}
+
+.eds-transition-label {
+  position: fixed;
+  right: 22px;
+  top: 86px;
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 8px 11px;
+  color: #1768ff;
+  border: 1px solid rgba(23, 104, 255, .14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: 0 12px 32px rgba(25, 50, 95, .09);
+  backdrop-filter: blur(18px);
+  font-size: 7px;
+  font-weight: 950;
+  letter-spacing: .08em;
+  opacity: 0;
+  transform: translateY(-8px) scale(.96);
+  animation: edsModulePill 2.1s var(--motion-entrance) forwards;
+  pointer-events: none;
+}
+
+.eds-transition-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eds-transition-label svg:last-child {
+  color: #16c47f;
+}
+
+/* Section stagger */
+
+.eds-workspace-content > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: edsStaggerReveal var(--motion-slow) var(--motion-entrance) forwards;
+}
+
+.eds-workspace-content > *:nth-child(1) { animation-delay: 40ms; }
+.eds-workspace-content > *:nth-child(2) { animation-delay: 100ms; }
+.eds-workspace-content > *:nth-child(3) { animation-delay: 160ms; }
+.eds-workspace-content > *:nth-child(4) { animation-delay: 220ms; }
+.eds-workspace-content > *:nth-child(5) { animation-delay: 280ms; }
+.eds-workspace-content > *:nth-child(6) { animation-delay: 340ms; }
+
+/* Card stagger inside primary grids */
+
+.ped-kpis > *,
+.pcc-kpi-grid > *,
+.pac-insights-grid > *,
+.pmw-metrics > *,
+.pow-metrics > *,
+.pac-analysis-grid > * {
+  opacity: 0;
+  transform: translateY(14px) scale(.985);
+  animation: edsCardReveal 520ms var(--motion-entrance) forwards;
+}
+
+.ped-kpis > *:nth-child(1),
+.pcc-kpi-grid > *:nth-child(1),
+.pac-insights-grid > *:nth-child(1),
+.pmw-metrics > *:nth-child(1),
+.pow-metrics > *:nth-child(1),
+.pac-analysis-grid > *:nth-child(1) { animation-delay: 100ms; }
+
+.ped-kpis > *:nth-child(2),
+.pcc-kpi-grid > *:nth-child(2),
+.pac-insights-grid > *:nth-child(2),
+.pmw-metrics > *:nth-child(2),
+.pow-metrics > *:nth-child(2),
+.pac-analysis-grid > *:nth-child(2) { animation-delay: 155ms; }
+
+.ped-kpis > *:nth-child(3),
+.pcc-kpi-grid > *:nth-child(3),
+.pac-insights-grid > *:nth-child(3),
+.pmw-metrics > *:nth-child(3),
+.pow-metrics > *:nth-child(3),
+.pac-analysis-grid > *:nth-child(3) { animation-delay: 210ms; }
+
+.ped-kpis > *:nth-child(4),
+.pcc-kpi-grid > *:nth-child(4),
+.pac-insights-grid > *:nth-child(4),
+.pmw-metrics > *:nth-child(4),
+.pow-metrics > *:nth-child(4),
+.pac-analysis-grid > *:nth-child(4) { animation-delay: 265ms; }
+
+.pcc-kpi-grid > *:nth-child(5),
+.pac-insights-grid > *:nth-child(5),
+.pac-analysis-grid > *:nth-child(5) { animation-delay: 320ms; }
+
+.pcc-kpi-grid > *:nth-child(6),
+.pac-insights-grid > *:nth-child(6),
+.pac-analysis-grid > *:nth-child(6) { animation-delay: 375ms; }
+
+.pac-insights-grid > *:nth-child(7) { animation-delay: 430ms; }
+
+/* Premium hover movement */
+
+.ped-nav button svg,
+.ped-icon-button svg,
+.ped-user svg,
+.ped-card button svg,
+.pmw-panel button svg,
+.pow-panel button svg,
+.pac-shell button svg,
+.pcc-shell button svg {
+  transition:
+    transform var(--motion-fast) var(--motion-standard),
+    filter var(--motion-fast) var(--motion-standard);
+}
+
+.ped-nav button:hover svg {
+  transform: scale(1.08);
+}
+
+.ped-card button:hover svg,
+.pmw-panel button:hover svg,
+.pow-panel button:hover svg,
+.pac-shell button:hover svg,
+.pcc-shell button:hover svg {
+  transform: translateX(2px);
+}
+
+.ped-icon-button:hover svg {
+  transform: rotate(-7deg) scale(1.05);
+}
+
+.ped-user:hover > svg {
+  transform: translateY(2px);
+}
+
+/* Active nav animated marker */
+
+.ped-nav button::after {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px 0;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(#2cc7ff, #1768ff, #8a5dff);
+  opacity: 0;
+  transform: scaleY(.25);
+  transition:
+    opacity var(--motion-fast) var(--motion-standard),
+    transform var(--motion-normal) var(--motion-spring);
+}
+
+.ped-nav button.active::after {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Living KPI icon */
+
+.ped-kpi-head > div,
+.pmw-metric > div,
+.pow-metric > div,
+.pcc-kpi-grid > button > div,
+.pac-insight-icon {
+  transition:
+    transform var(--motion-normal) var(--motion-spring),
+    box-shadow var(--motion-normal) var(--motion-standard);
+}
+
+.ped-kpis article:hover .ped-kpi-head > div,
+.pmw-metric:hover > div,
+.pow-metric:hover > div,
+.pcc-kpi-grid > button:hover > div,
+.pac-insight:hover .pac-insight-icon {
+  transform: translateY(-3px) rotate(-3deg) scale(1.08);
+  box-shadow: 0 10px 22px rgba(23, 104, 255, .15);
+}
+
+/* Table row and list motion */
+
+.pmw-customer-rows > button,
+.pow-orders-list > button,
+.pmw-table-row,
+.pmw-stock-row,
+.pcc-feed-row,
+.pcc-calendar-row,
+.pac-actions > button {
+  transition:
+    transform var(--motion-fast) var(--motion-standard),
+    background-color var(--motion-fast) var(--motion-standard),
+    border-color var(--motion-fast) var(--motion-standard),
+    box-shadow var(--motion-fast) var(--motion-standard);
+}
+
+.pmw-customer-rows > button:hover,
+.pow-orders-list > button:hover,
+.pmw-table-row:hover,
+.pmw-stock-row:hover,
+.pcc-feed-row:hover,
+.pcc-calendar-row:hover,
+.pac-actions > button:hover {
+  transform: translateX(4px);
+  background: #f2f6ff;
+  box-shadow: 0 8px 20px rgba(25, 50, 95, .055);
+}
+
+/* AI thinking presence */
+
+.pac-avatar::after,
+.ped-ai-orb::after,
+.pcc-radar-core::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(44, 199, 255, .35);
+  border-radius: inherit;
+  opacity: 0;
+  animation: edsSignalRing 2.8s var(--motion-standard) infinite;
+}
+
+.pac-avatar,
+.ped-ai-orb,
+.pcc-radar-core {
+  position: relative;
+}
+
+/* Interactive click wave */
+
+.ped-shell button {
+  position: relative;
+  overflow: hidden;
+}
+
+.ped-shell button:active::selection {
+  background: transparent;
+}
+
+.ped-shell button:active {
+  transition-duration: 90ms;
+}
+
+/* Page-specific cinematic enhancements */
+
+.pcc-radar-shape {
+  transform-origin: center;
+  animation: edsRadarBreathe 4.2s var(--motion-standard) infinite;
+}
+
+.pcc-heatmap-row i {
+  animation:
+    edsHeatmapIn 480ms var(--motion-entrance) both,
+    edsHeatmapPulse 4.2s var(--motion-standard) infinite;
+}
+
+.pcc-heatmap-row:nth-child(2) i { animation-delay: 80ms, 400ms; }
+.pcc-heatmap-row:nth-child(3) i { animation-delay: 140ms, 700ms; }
+.pcc-heatmap-row:nth-child(4) i { animation-delay: 200ms, 1000ms; }
+.pcc-heatmap-row:nth-child(5) i { animation-delay: 260ms, 1300ms; }
+
+.pac-thinking i {
+  animation-timing-function: var(--motion-spring);
+}
+
+.pow-process-flow > div.complete > span {
+  animation: edsCompletePop 460ms var(--motion-spring) both;
+}
+
+/* Screen-reader utility */
+
+.eds-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Keyframes */
+
+@keyframes edsRouteProgress {
+  0% { transform: translateX(-120%); width: 22%; }
+  58% { width: 62%; }
+  100% { transform: translateX(310%); width: 38%; }
+}
+
+@keyframes edsModulePill {
+  0% { opacity: 0; transform: translateY(-8px) scale(.96); }
+  12%, 72% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-5px) scale(.98); }
+}
+
+@keyframes edsStaggerReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes edsCardReveal {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes edsSignalRing {
+  0% { opacity: 0; transform: scale(.82); }
+  22% { opacity: .68; }
+  70%,100% { opacity: 0; transform: scale(1.28); }
+}
+
+@keyframes edsRadarBreathe {
+  0%,100% { transform: scale(.96) rotate(-1deg); opacity: .75; }
+  50% { transform: scale(1.04) rotate(1deg); opacity: 1; }
+}
+
+@keyframes edsHeatmapIn {
+  from { opacity: 0; transform: scale(.5); }
+  to { transform: scale(1); }
+}
+
+@keyframes edsHeatmapPulse {
+  0%,100% { filter: saturate(.85); }
+  50% { filter: saturate(1.25) brightness(1.05); }
+}
+
+@keyframes edsCompletePop {
+  from { transform: scale(.55); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Mobile */
+
+@media (max-width: 900px) {
+  .eds-route-progress {
+    left: 0;
+  }
+
+  .eds-transition-label {
+    top: 76px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .eds-transition-label {
+    display: none;
+  }
+
+  .eds-workspace-content > *,
+  .ped-kpis > *,
+  .pcc-kpi-grid > *,
+  .pac-insights-grid > *,
+  .pmw-metrics > *,
+  .pow-metrics > *,
+  .pac-analysis-grid > * {
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .eds-workspace-transition,
+  .eds-workspace-transition.is-ready,
+  .eds-workspace-content > *,
+  .ped-kpis > *,
+  .pcc-kpi-grid > *,
+  .pac-insights-grid > *,
+  .pmw-metrics > *,
+  .pow-metrics > *,
+  .pac-analysis-grid > *,
+  .pcc-radar-shape,
+  .pcc-heatmap-row i,
+  .pow-process-flow > div.complete > span,
+  .pac-avatar::after,
+  .ped-ai-orb::after,
+  .pcc-radar-core::after {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .eds-route-progress,
+  .eds-transition-label {
+    display: none;
+  }
+}

@@ -1,0 +1,11 @@
+.social-section,.faq-section{padding:100px 7vw;background:#fff}
+.testimonials-grid{max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{padding:30px;border-radius:30px;background:#fff;border:1px solid rgba(0,0,0,.08);box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.testimonial-card svg:first-child{color:#146cff}
+.testimonial-card p{line-height:1.7;color:#465b79}
+.stars{display:flex;gap:2px;color:#ffb800;margin:18px 0}
+.faq-list{max-width:900px;margin:40px auto 0;display:grid;gap:16px}
+.faq-item{border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:18px;background:#fff}
+.faq-item summary{cursor:pointer;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.faq-item p{margin-top:14px;color:#50627c;line-height:1.7}
+@media(max-width:900px){.testimonials-grid{grid-template-columns:1fr}}

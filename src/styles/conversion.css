@@ -1,0 +1,28 @@
+/* conversion.css */
+.floating-whatsapp,.floating-demo{
+position:fixed;
+right:24px;
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px 18px;
+border-radius:999px;
+font-weight:900;
+z-index:999;
+text-decoration:none;
+box-shadow:0 20px 50px rgba(0,0,0,.18);
+transition:.25s ease;
+}
+.floating-whatsapp{bottom:96px;background:#16b86a;color:#fff;}
+.floating-demo{bottom:28px;background:linear-gradient(135deg,#ff6a00,#146cff);color:#fff;}
+.floating-whatsapp:hover,.floating-demo:hover{transform:translateY(-6px) scale(1.03);}
+.sticky-banner{
+position:sticky;
+top:0;
+z-index:900;
+padding:10px;
+text-align:center;
+background:#071a3a;
+color:#fff;
+font-weight:800;
+}

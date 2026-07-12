@@ -1,0 +1,488 @@
+/* src/styles/ai-command-center-core.css */
+
+.ai-command-section {
+  position: relative;
+  min-height: 1120px;
+  padding: 120px 7vw;
+  overflow: hidden;
+  color: white;
+  background: #050b1f;
+  isolation: isolate;
+}
+
+.command-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -5;
+  overflow: hidden;
+}
+
+.command-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(circle at center, black 0 48%, transparent 78%);
+  opacity: .9;
+}
+
+.command-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(90,165,255,.28) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  opacity: .32;
+}
+
+.command-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.glow-a {
+  width: 620px;
+  height: 620px;
+  left: -200px;
+  top: 120px;
+  background: radial-gradient(circle, rgba(20,108,255,.24), transparent 70%);
+  animation: commandGlowPulse 8s ease-in-out infinite;
+}
+
+.glow-b {
+  width: 720px;
+  height: 720px;
+  right: -240px;
+  top: 90px;
+  background: radial-gradient(circle, rgba(255,106,0,.18), transparent 70%);
+  animation: commandGlowPulse 9s ease-in-out infinite reverse;
+}
+
+.glow-c {
+  width: 520px;
+  height: 520px;
+  left: 38%;
+  bottom: -180px;
+  background: radial-gradient(circle, rgba(123,77,255,.20), transparent 70%);
+  animation: commandGlowPulse 7.5s ease-in-out infinite;
+}
+
+@keyframes commandGlowPulse {
+  0%,100% { transform: scale(1); opacity: .72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+/* particles */
+
+.command-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.command-particles span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(120,190,255,.72);
+  box-shadow: 0 0 22px rgba(120,190,255,.8);
+  animation: commandParticleFloat 9s ease-in-out infinite;
+}
+
+.command-particles span:nth-child(1) { left: 8%; top: 18%; animation-delay: 0s; }
+.command-particles span:nth-child(2) { left: 14%; top: 72%; animation-delay: .4s; background: rgba(255,166,90,.75); }
+.command-particles span:nth-child(3) { left: 22%; top: 35%; animation-delay: .8s; }
+.command-particles span:nth-child(4) { left: 32%; top: 18%; animation-delay: 1.2s; }
+.command-particles span:nth-child(5) { left: 42%; top: 76%; animation-delay: 1.6s; background: rgba(180,140,255,.75); }
+.command-particles span:nth-child(6) { left: 51%; top: 22%; animation-delay: 2s; }
+.command-particles span:nth-child(7) { left: 61%; top: 65%; animation-delay: 2.4s; }
+.command-particles span:nth-child(8) { left: 73%; top: 18%; animation-delay: 2.8s; background: rgba(255,166,90,.75); }
+.command-particles span:nth-child(9) { left: 82%; top: 48%; animation-delay: 3.2s; }
+.command-particles span:nth-child(10) { left: 92%; top: 76%; animation-delay: 3.6s; }
+.command-particles span:nth-child(11) { left: 4%; top: 48%; animation-delay: 4s; }
+.command-particles span:nth-child(12) { left: 17%; top: 12%; animation-delay: 4.4s; }
+.command-particles span:nth-child(13) { left: 28%; top: 84%; animation-delay: 4.8s; }
+.command-particles span:nth-child(14) { left: 38%; top: 50%; animation-delay: 5.2s; }
+.command-particles span:nth-child(15) { left: 49%; top: 44%; animation-delay: 5.6s; background: rgba(255,166,90,.75); }
+.command-particles span:nth-child(16) { left: 57%; top: 12%; animation-delay: 6s; }
+.command-particles span:nth-child(17) { left: 68%; top: 82%; animation-delay: 6.4s; }
+.command-particles span:nth-child(18) { left: 78%; top: 33%; animation-delay: 6.8s; }
+.command-particles span:nth-child(19) { left: 88%; top: 14%; animation-delay: 7.2s; background: rgba(180,140,255,.75); }
+.command-particles span:nth-child(20) { left: 95%; top: 42%; animation-delay: 7.6s; }
+.command-particles span:nth-child(21) { left: 45%; top: 8%; animation-delay: 8s; }
+.command-particles span:nth-child(22) { left: 54%; top: 91%; animation-delay: 8.4s; }
+
+@keyframes commandParticleFloat {
+  0%,100% { transform: translate3d(0,0,0) scale(1); opacity: .45; }
+  50% { transform: translate3d(16px,-24px,0) scale(1.45); opacity: 1; }
+}
+
+/* Head */
+
+.command-head {
+  position: relative;
+  z-index: 2;
+}
+
+.command-head span {
+  color: #ffb36b !important;
+}
+
+.command-head h2 {
+  color: white !important;
+}
+
+.command-head p {
+  color: rgba(255,255,255,.72) !important;
+}
+
+/* Stage */
+
+.command-stage {
+  position: relative;
+  max-width: 1380px;
+  min-height: 720px;
+  margin: 70px auto 0;
+  display: grid;
+  place-items: center;
+}
+
+.command-orbit {
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid rgba(120,190,255,.16);
+  box-shadow: inset 0 0 80px rgba(20,108,255,.05);
+}
+
+.orbit-one {
+  width: 680px;
+  height: 680px;
+  animation: orbitPulse 8s ease-in-out infinite;
+}
+
+.orbit-two {
+  width: 520px;
+  height: 520px;
+  border-color: rgba(255,166,90,.18);
+  animation: orbitPulse 7s ease-in-out infinite reverse;
+}
+
+.orbit-three {
+  width: 360px;
+  height: 360px;
+  border-color: rgba(180,140,255,.22);
+  animation: orbitPulse 6s ease-in-out infinite;
+}
+
+@keyframes orbitPulse {
+  0%,100% { transform: scale(1); opacity: .62; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+
+/* Core robot */
+
+.command-center-core {
+  position: relative;
+  width: 410px;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+}
+
+.core-halo {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.halo-one {
+  width: 410px;
+  height: 410px;
+  background: radial-gradient(circle, rgba(255,255,255,.14) 0 30%, rgba(20,108,255,.17) 31% 58%, transparent 60%);
+  box-shadow: 0 0 100px rgba(20,108,255,.22);
+  animation: haloBreath 5s ease-in-out infinite;
+}
+
+.halo-two {
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(255,255,255,.18);
+  animation: haloSpin 14s linear infinite;
+}
+
+.halo-three {
+  width: 230px;
+  height: 230px;
+  border: 1px dashed rgba(255,166,90,.32);
+  animation: haloSpin 18s linear infinite reverse;
+}
+
+.command-robot {
+  position: relative;
+  z-index: 4;
+  max-height: 440px;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 42px 42px rgba(0,0,0,.34))
+    drop-shadow(0 0 36px rgba(20,108,255,.28));
+  animation: commandRobotBreath 4.6s ease-in-out infinite;
+}
+
+.core-badge {
+  position: absolute;
+  top: 38px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  color: #bfe2ff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(18px);
+  font-weight: 950;
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+}
+
+.core-status {
+  position: absolute;
+  bottom: 22px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.20);
+}
+
+.core-status svg {
+  color: #ffb36b;
+}
+
+.core-status strong,
+.core-status span {
+  display: block;
+}
+
+.core-status strong {
+  color: white;
+}
+
+.core-status span {
+  margin-top: 3px;
+  color: rgba(255,255,255,.68);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+@keyframes commandRobotBreath {
+  0%,100% { transform: translateY(0) rotate(-1deg) scale(1); }
+  50% { transform: translateY(-14px) rotate(1deg) scale(1.018); }
+}
+
+@keyframes haloBreath {
+  0%,100% { transform: scale(1); opacity: .8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes haloSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Floating cards */
+
+.command-floating-card {
+  position: absolute;
+  z-index: 7;
+  width: 300px;
+  min-height: 150px;
+  padding: 20px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 28px 80px rgba(0,0,0,.20);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 14px;
+  animation: commandCardFloat 5.2s ease-in-out infinite;
+}
+
+.card-left { left: 3%; top: 120px; }
+.card-right { right: 3%; top: 120px; animation-delay: .7s; }
+.card-bottom-left { left: 7%; bottom: 98px; animation-delay: 1.2s; }
+.card-bottom-right { right: 7%; bottom: 98px; animation-delay: 1.7s; }
+
+.floating-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.floating-icon.green { background: linear-gradient(135deg,#16b86a,#0bbf85); }
+.floating-icon.blue { background: linear-gradient(135deg,#146cff,#7b4dff); }
+.floating-icon.orange { background: linear-gradient(135deg,#ff6a00,#ff9a4c); }
+.floating-icon.purple { background: linear-gradient(135deg,#7b4dff,#146cff); }
+
+.command-floating-card span {
+  color: #ffb36b;
+  font-size: 11px;
+  font-weight: 950;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.command-floating-card strong {
+  display: block;
+  margin-top: 6px;
+  color: white;
+  font-size: 18px;
+}
+
+.command-floating-card p {
+  margin: 7px 0 0;
+  color: rgba(255,255,255,.70);
+  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+@keyframes commandCardFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Metrics */
+
+.command-metric {
+  position: absolute;
+  z-index: 8;
+  min-width: 138px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  color: white;
+  animation: commandMetricPulse 4s ease-in-out infinite;
+}
+
+.metric-a {
+  top: 20px;
+  left: 34%;
+}
+
+.metric-b {
+  bottom: 16px;
+  right: 36%;
+  animation-delay: 1s;
+}
+
+.command-metric svg {
+  color: #ffb36b;
+}
+
+.command-metric strong,
+.command-metric span {
+  display: block;
+}
+
+.command-metric strong {
+  margin-top: 8px;
+  font-size: 28px;
+  letter-spacing: -.06em;
+}
+
+.command-metric span {
+  color: rgba(255,255,255,.68);
+  font-weight: 850;
+}
+
+@keyframes commandMetricPulse {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@media(max-width:1100px) {
+  .ai-command-section {
+    min-height: auto;
+  }
+
+  .command-stage {
+    min-height: auto;
+    display: grid;
+    gap: 20px;
+  }
+
+  .command-orbit,
+  .command-floating-card,
+  .command-metric {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .command-orbit {
+    display: none;
+  }
+
+  .command-floating-card {
+    width: 100%;
+  }
+
+  .command-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .command-center-core {
+    width: 100%;
+  }
+}
+
+@media(max-width:760px) {
+  .ai-command-section {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .command-robot {
+    max-height: 340px;
+  }
+
+  .command-center-core {
+    min-height: 440px;
+  }
+
+  .halo-one {
+    width: 310px;
+    height: 310px;
+  }
+
+  .halo-two {
+    width: 240px;
+    height: 240px;
+  }
+
+  .halo-three {
+    width: 180px;
+    height: 180px;
+  }
+}

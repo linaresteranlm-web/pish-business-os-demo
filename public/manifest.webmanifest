@@ -1,0 +1,26 @@
+{
+  "name": "PISH Business OS — Demo Ejecutiva",
+  "short_name": "PISH OS",
+  "description": "Presentación de la propuesta PISH Business OS desarrollada por SOLINT Business Systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1768ff",
+  "lang": "es-PE",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "scope": "/"
+}

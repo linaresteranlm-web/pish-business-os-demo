@@ -1,0 +1,2 @@
+import {ReactNode} from "react";
+export function PremiumCard({children}:{children:ReactNode}){return(<div className="premium-card hover-premium motion-shimmer"><div className="card-glow"/>{children}</div>);}

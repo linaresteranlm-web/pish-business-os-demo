@@ -1,0 +1,24 @@
+<svg width="700" height="720" viewBox="0 0 700 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="0" y="0" width="700" height="720" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="28" stdDeviation="28" flood-color="#071833" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <ellipse cx="350" cy="680" rx="210" ry="34" fill="#071833" opacity=".08"/>
+    <path d="M180 300C128 318 93 366 98 424C105 508 181 568 270 548H430C519 568 595 508 602 424C607 366 572 318 520 300C526 236 495 176 442 145C401 121 361 128 350 132C339 128 299 121 258 145C205 176 174 236 180 300Z" fill="#111827"/>
+    <path d="M232 210C161 176 91 215 83 280C77 333 113 381 167 391C171 325 191 263 232 210Z" fill="#111827"/>
+    <path d="M468 210C539 176 609 215 617 280C623 333 587 381 533 391C529 325 509 263 468 210Z" fill="#111827"/>
+    <path d="M262 179C288 142 333 134 350 134C367 134 412 142 438 179C468 221 458 279 417 309C394 326 368 332 350 332C332 332 306 326 283 309C242 279 232 221 262 179Z" fill="white"/>
+    <path d="M287 256C308 233 334 232 350 232C366 232 392 233 413 256C436 282 435 321 415 350C395 379 364 386 350 386C336 386 305 379 285 350C265 321 264 282 287 256Z" fill="white"/>
+    <ellipse cx="304" cy="273" rx="20" ry="29" fill="#071833"/>
+    <ellipse cx="396" cy="273" rx="20" ry="29" fill="#071833"/>
+    <circle cx="311" cy="263" r="6" fill="white"/>
+    <circle cx="403" cy="263" r="6" fill="white"/>
+    <ellipse cx="350" cy="326" rx="36" ry="24" fill="#111"/>
+    <path d="M316 370C333 396 367 396 384 370" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+    <path d="M245 420H455L350 635L245 420Z" fill="white"/>
+    <text x="350" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="52" font-weight="900" fill="#071833">PISH</text>
+    <path d="M350 580C318 555 287 531 287 496C287 471 305 453 328 453C341 453 352 461 350 461C361 451 373 453 383 462C406 481 397 522 350 580Z" fill="#FF5C9D" transform="scale(.34) translate(680 1100)"/>
+  </g>
+</svg>

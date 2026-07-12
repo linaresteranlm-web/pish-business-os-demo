@@ -1,0 +1,339 @@
+/* src/styles/final-client-qa.css */
+
+/* =========================================================
+   FASE 4.6 — FINAL CLIENT QA & CONTENT REFINEMENT
+   ========================================================= */
+
+:root {
+  --qa-text: #0a1838;
+  --qa-muted: #5b6b84;
+  --qa-primary: #1768ff;
+  --qa-success: #17a861;
+  --qa-border: #e3eaf5;
+  --qa-surface: #ffffff;
+}
+
+/* Accesibilidad */
+
+.client-skip-link {
+  position: fixed;
+  left: 18px;
+  top: -80px;
+  z-index: 10000;
+  padding: 12px 16px;
+  color: white;
+  border-radius: 12px;
+  background: var(--qa-primary);
+  box-shadow: 0 12px 30px rgba(23, 104, 255, .24);
+  font-size: 12px;
+  font-weight: 900;
+  transition: top .18s ease;
+}
+
+.client-skip-link:focus {
+  top: 16px;
+}
+
+/* Estado discreto de presentación */
+
+.client-presentation-ready {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: var(--qa-success);
+  border: 1px solid rgba(23, 168, 97, .16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .91);
+  box-shadow: 0 12px 32px rgba(20, 43, 82, .08);
+  backdrop-filter: blur(18px);
+  font-size: 9px;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+/* Aviso de asset faltante */
+
+.client-qa-warning {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 1100;
+  width: min(560px, calc(100% - 30px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 14px;
+  color: #7a4a00;
+  border: 1px solid #f4d39d;
+  border-radius: 16px;
+  background: #fff9ed;
+  box-shadow: 0 18px 46px rgba(90, 61, 15, .14);
+  font-size: 11px;
+}
+
+.client-qa-warning svg {
+  color: #e58b13;
+}
+
+.client-qa-warning button {
+  padding: 8px 10px;
+  color: #7a4a00;
+  border: 1px solid #ebcc99;
+  border-radius: 10px;
+  background: white;
+  font-size: 9px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* Fallback visual para imágenes que no cargan */
+
+.client-asset-missing {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.client-asset-missing-container {
+  position: relative;
+  min-height: 120px;
+}
+
+.client-asset-fallback {
+  position: absolute;
+  inset: 8px;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+  text-align: center;
+  color: var(--qa-muted);
+  border: 1px dashed #c8d6ea;
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(23, 104, 255, .03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 104, 255, .03) 1px, transparent 1px),
+    #f8fbff;
+  background-size: 22px 22px;
+}
+
+.client-asset-fallback > span {
+  color: var(--qa-primary);
+  font-size: 24px;
+}
+
+.client-asset-fallback strong {
+  color: var(--qa-text);
+  font-size: 11px;
+}
+
+.client-asset-fallback small {
+  font-size: 9px;
+}
+
+/* Consistencia tipográfica */
+
+.crl-page,
+.mdd-section {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.crl-hero h1,
+.crl-section-head h2,
+.crl-ai-copy h2,
+.crl-implementation h2,
+.crl-final-cta h2,
+.mdd-intro h2,
+.mdd-copy h3 {
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.crl-hero-copy > p,
+.crl-section-head p,
+.crl-ai-copy > p,
+.crl-implementation p,
+.crl-final-cta p,
+.mdd-copy > p {
+  max-width: 72ch;
+}
+
+/* Mejor jerarquía de módulos */
+
+.crl-module-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.crl-module-copy {
+  flex: 1;
+}
+
+.crl-module-card > a {
+  transition: gap .2s ease, color .2s ease;
+}
+
+.crl-module-card > a:hover {
+  gap: 10px;
+  color: #0f4fd6;
+}
+
+/* Focus visible */
+
+.crl-page a:focus-visible,
+.crl-page button:focus-visible,
+.mdd-section a:focus-visible,
+.crp-sticky-nav button:focus-visible {
+  outline: 3px solid rgba(23, 104, 255, .28);
+  outline-offset: 3px;
+}
+
+/* Evita cortes o desbordamientos */
+
+.crl-page img,
+.mdd-section img {
+  max-width: 100%;
+}
+
+.crl-dashboard-card,
+.mdd-window,
+.crl-module-card,
+.crl-ai-section,
+.crl-implementation,
+.crl-final-cta {
+  isolation: isolate;
+}
+
+.crl-dashboard-card,
+.mdd-window {
+  backface-visibility: hidden;
+}
+
+.crl-hero-visual,
+.mdd-visual {
+  overflow: visible;
+}
+
+/* Mejora de rendimiento */
+
+.crl-dashboard-card,
+.crl-hero-robot,
+.mdd-window,
+.mdd-demo img {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.crl-module-image,
+.mdd-demo img,
+.crl-ai-visual img {
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Texto legal/conceptual más claro */
+
+.crl-footer-status::after {
+  content: " · Sujeto a validación funcional";
+  color: #7c8a9f;
+  font-weight: 700;
+}
+
+/* Impresión/PDF para enviar al cliente */
+
+@media print {
+  html,
+  body {
+    background: white !important;
+  }
+
+  .crp-progress,
+  .crp-sticky-nav,
+  .crp-reading-guide,
+  .crp-back-to-top,
+  .client-presentation-ready,
+  .client-qa-warning,
+  .crl-menu-button {
+    display: none !important;
+  }
+
+  .crl-header {
+    margin-top: 0 !important;
+    position: static !important;
+  }
+
+  .crl-page,
+  .mdd-section,
+  .crl-section,
+  .crl-ai-section,
+  .crl-implementation,
+  .crl-final-cta {
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  .crl-hero,
+  .crl-ai-section,
+  .crl-implementation,
+  .crl-final-cta,
+  .mdd-story {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .mdd-story {
+    min-height: auto !important;
+    margin-bottom: 20px;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
+/* Responsive final */
+
+@media (max-width: 760px) {
+  .client-presentation-ready {
+    display: none;
+  }
+
+  .client-qa-warning {
+    bottom: 70px;
+    grid-template-columns: 22px 1fr;
+  }
+
+  .client-qa-warning button {
+    grid-column: 1 / -1;
+  }
+
+  .crl-footer-status::after {
+    display: block;
+    margin-top: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-skip-link,
+  .crl-module-card > a {
+    transition: none;
+  }
+
+  .crl-dashboard-card,
+  .crl-hero-robot,
+  .mdd-window,
+  .mdd-demo img {
+    will-change: auto;
+  }
+}
